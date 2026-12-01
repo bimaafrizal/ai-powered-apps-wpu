@@ -1,14 +1,17 @@
+import { extractReceiptData } from "@/features/ai/multimodal";
 import { cn } from "@/lib/utils";
+import { useMutation } from "@tanstack/react-query";
 import { UploadCloudIcon } from "lucide-react";
 import { DragEvent, useRef, useState } from "react";
-import { UseFormSetValue } from "react-hook-form";
+import { UseFormSetValue, UseFormSetValues } from "react-hook-form";
+import { toast } from "sonner";
 
 export default function FileDropzoneInput({
   refetch,
   setValues,
 }: {
   refetch: () => void;
-  setValues: UseFormSetValue<{
+  setValues: UseFormSetValues<{
     amount: string;
     type: "income" | "expense";
     category: string;
@@ -19,11 +22,37 @@ export default function FileDropzoneInput({
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleDrop = (e: DragEvent) => {
+  const { mutate, isPending } = useMutation({
+    mutationFn: extractReceiptData,
+    onSuccess: (response) => {
+      setValues({
+        ...response,
+        amount: `${response.amount}`,
+      });
+      toast.success("Scan receipt successfully!");
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+      //   refetch();
+    },
+  });
+
+  const processFile = async (file: File) => {
+    if (!file.type.endsWith("pdf")) {
+      toast.error("Please upload a PDF file.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    mutate(formData);
+  };
+
+  const handleDrop = async (e: DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer?.files && e.dataTransfer?.files.length > 0) {
-      console.log(e.dataTransfer.files[0]);
+      await processFile(e.dataTransfer.files[0]);
     }
   };
 
@@ -47,7 +76,12 @@ export default function FileDropzoneInput({
           : "border-muted hover:border-primary/50 hover:bg-muted/50",
       )}
     >
-      <input type="file" ref={fileInputRef} className="hidden" />
+      <input
+        type="file"
+        ref={fileInputRef}
+        className="hidden"
+        onChange={(e) => e.target.files && processFile(e.target.files[0])}
+      />
       <div className="flex flex-col items-center">
         <UploadCloudIcon
           className={cn(
