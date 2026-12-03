@@ -111,7 +111,7 @@ export default function CreateTransactionCard({
       </CardHeader>
       <CardContent>
         <div className="mb-6">
-          <FileDropzoneInput setValues={form.setValue} refetch={refetch} />
+          <FileDropzoneInput setValues={form.setValues}refetch={refetch} />
         </div>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup className="gap-3">

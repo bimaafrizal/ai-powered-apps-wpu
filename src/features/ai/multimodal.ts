@@ -1,3 +1,5 @@
+"use server";
+
 import { ENVIRONMENT } from "@/config/environment";
 import {
   CATEGORIES,
@@ -18,7 +20,7 @@ export async function extractReceiptData(formData: FormData) {
   const content = [
     {
       role: "user",
-      content: [
+      parts: [
         {
           text: `<role>
     You are an AI Wizard finance assitant, who can extract transaction details from receipt.
