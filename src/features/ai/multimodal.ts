@@ -4,7 +4,7 @@ import { ENVIRONMENT } from "@/config/environment";
 import {
   CATEGORIES,
   transactionSchema,
-} from "../constants/transactio-constant";
+} from "../../constants/transaction-constant";
 import { createAI } from "./instance";
 import { format } from "date-fns";
 import { createTransaction } from "../transaction/action";
@@ -32,7 +32,7 @@ export async function extractReceiptData(formData: FormData) {
     - "amount": a number representing the cost (positive). Use 0 if not provided.
     - "type": type of transaction, either 'income' or 'expense'.
     - "category": choose the most appropriate category from this exact list:
-                  ${CATEGORIES.join(", ")}.
+                  ${CATEGORIES.join(", ")}. If category not define, you can user 'Other'.
     - "description": a short string describing the transaction, first letter capitalized.
     - "date": date of transaction in YYYY-MM-DD format.
               Assume the current date if relative terms like 'today' or 'just now'. If not define use current date.

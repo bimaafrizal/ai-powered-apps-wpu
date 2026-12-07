@@ -31,6 +31,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { convertToIDR } from "@/lib/utils";
 import FileDropzoneInput from "../../_components/file-dropzone-input";
+import { CATEGORIES } from "@/constants/transaction-constant";
 
 const formSchema = z.object({
   amount: z.string().min(1, "Amount is required"),
@@ -52,15 +53,10 @@ const typeOptions = [
   { label: "Expense", value: "expense" },
 ];
 
-const categoryOptions = [
-  { label: "Food & Drink", value: "Food & Drink" },
-  { label: "Transportation", value: "Transportation" },
-  { label: "Entertainment", value: "Entertainment" },
-  { label: "Shopping", value: "Shopping" },
-  { label: "Housing", value: "Housing" },
-  { label: "Salary", value: "Salary" },
-  { label: "Other", value: "Other" },
-];
+const categoryOptions = CATEGORIES.map((category) => ({
+  label: category,
+  value: category,
+}));
 
 export default function CreateTransactionCard({
   refetch,

@@ -1,4 +1,5 @@
 import { FunctionDeclaration, Type } from "@google/genai";
+import { CATEGORIES } from "@/constants/transaction-constant";
 
 const transactionProperties = {
   id: {
@@ -16,15 +17,7 @@ const transactionProperties = {
   },
   category: {
     type: Type.STRING,
-    enum: [
-      "Food & Drink",
-      "Shopping",
-      "Housing",
-      "Transportation",
-      "Entertainment",
-      "Salary",
-      "Others",
-    ],
+    enum: CATEGORIES,
     description: "The category of the transaction",
   },
   description: {

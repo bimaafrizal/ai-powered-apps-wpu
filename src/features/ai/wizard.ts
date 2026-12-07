@@ -19,7 +19,7 @@ import { Content } from "@google/genai";
 import {
   CATEGORIES,
   transactionSchema,
-} from "../constants/transactio-constant";
+} from "../../constants/transaction-constant";
 import { format } from "date-fns";
 
 export async function handleWizardInput(message: string) {

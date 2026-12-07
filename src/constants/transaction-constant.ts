@@ -14,17 +14,7 @@ export const CATEGORIES = [
 export const transactionSchema = z.object({
   amount: z.number().default(0).describe("Transaction nominal"),
   type: z.enum(["income", "expense"]).describe("Type of Transaction"),
-  category: z
-    .enum([
-      "Food & Drink",
-      "Transportation",
-      "Entertainment",
-      "Shopping",
-      "Housing",
-      "Salary",
-      "Other",
-    ])
-    .describe("Category of Transaction"),
+  category: z.enum(CATEGORIES).describe("Category of Transaction"),
   date: z
     .string()
     .min(1, "Date is required")
