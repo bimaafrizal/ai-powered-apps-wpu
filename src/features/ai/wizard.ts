@@ -97,13 +97,9 @@ export async function handleWizardTools(message: string) {
     },
   ];
 
-  let iterate = 1;
   const ai = createAI();
   let running = true;
   while (running) {
-    console.log(`iterate: ${iterate}`);
-    console.log(contents);
-    iterate++;
     const response = await ai.models.generateContent({
       model: ENVIRONMENT.AI_MODEL,
       contents,
