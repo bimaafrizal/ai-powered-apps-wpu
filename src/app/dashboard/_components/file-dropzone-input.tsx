@@ -25,15 +25,15 @@ export default function FileDropzoneInput({
   const { mutate, isPending } = useMutation({
     mutationFn: extractReceiptData,
     onSuccess: (response) => {
-      setValues({
-        ...response,
-        amount: `${response.amount}`,
-      });
+      // setValues({
+      //   ...response,
+      //   amount: `${response.amount}`,
+      // });
       toast.success("Scan receipt successfully!");
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
-      //   refetch();
+      refetch();
     },
     onError: (error) => {
       toast.error(

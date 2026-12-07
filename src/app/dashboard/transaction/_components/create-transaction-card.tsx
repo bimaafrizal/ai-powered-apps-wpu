@@ -111,7 +111,7 @@ export default function CreateTransactionCard({
       </CardHeader>
       <CardContent>
         <div className="mb-6">
-          <FileDropzoneInput setValues={form.setValues}refetch={refetch} />
+          <FileDropzoneInput setValues={form.setValues} refetch={refetch} />
         </div>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup className="gap-3">
@@ -237,11 +237,7 @@ export default function CreateTransactionCard({
                 </Field>
               )}
             />
-            <Button
-              size="lg"
-              type="submit"
-              disabled={!form.formState.isValid || isPending}
-            >
+            <Button size="lg" type="submit" disabled={isPending}>
               {isPending ? "Creating..." : "Create Transaction"}
             </Button>
           </FieldGroup>

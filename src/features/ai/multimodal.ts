@@ -7,6 +7,7 @@ import {
 } from "../constants/transactio-constant";
 import { createAI } from "./instance";
 import { format } from "date-fns";
+import { createTransaction } from "../transaction/action";
 
 export async function extractReceiptData(formData: FormData) {
   const file = formData.get("file") as File;
@@ -70,5 +71,8 @@ export async function extractReceiptData(formData: FormData) {
   //     transaction.amount = 0;
   //   }
 
+  // return transaction;
+
+  await createTransaction(transaction);
   return transaction;
 }
