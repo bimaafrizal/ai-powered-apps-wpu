@@ -75,6 +75,6 @@ export async function extractReceiptData(formData: FormData) {
 
   // return transaction;
 
-  await createTransaction(transaction);
+  // await createTransaction(transaction);
   return transaction;
 }
