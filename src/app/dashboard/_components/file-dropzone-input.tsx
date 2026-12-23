@@ -25,15 +25,15 @@ export default function FileDropzoneInput({
   const { mutate, isPending } = useMutation({
     mutationFn: extractReceiptData,
     onSuccess: (response) => {
-      // setValues({
-      //   ...response,
-      //   amount: `${response.amount}`,
-      // });
-      toast.success("Scan receipt successfully!");
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
-      refetch();
+      setValues({
+        ...response,
+        amount: `${response.amount}`,
+      });
+      // toast.success("Scan receipt successfully!");
+      // if (fileInputRef.current) {
+      //   fileInputRef.current.value = "";
+      // }
+      // refetch();
     },
     onError: (error) => {
       toast.error(
@@ -43,8 +43,8 @@ export default function FileDropzoneInput({
   });
 
   const processFile = async (file: File) => {
-    if (!file.type.endsWith("pdf")) {
-      toast.error("Please upload a PDF file.");
+    if (!file.type.endsWith("pdf") && !file.type.startsWith("image")) {
+      toast.error("File type not supported!");
       return;
     }
 
@@ -89,7 +89,7 @@ export default function FileDropzoneInput({
         type="file"
         ref={fileInputRef}
         className="hidden"
-        accept=".pdf"
+        accept=".pdf,image/*"
         onChange={(e) => e.target.files && processFile(e.target.files[0])}
       />
       {isPending ? (

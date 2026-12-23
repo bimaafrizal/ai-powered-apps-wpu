@@ -23,32 +23,34 @@ export async function extractReceiptData(formData: FormData) {
       role: "user",
       parts: [
         {
-          text: `<role>
-    You are an AI Wizard finance assitant, who can extract transaction details from receipt.
-  </role>
-  <instruction>
-    Extract the transaction details from receipt and return it as a structure JSON object.
-    The JSON object must have exactly these fields:
-    - "amount": a number representing the cost (positive). Use 0 if not provided.
-    - "type": type of transaction, either 'income' or 'expense'.
-    - "category": choose the most appropriate category from this exact list:
-                  ${CATEGORIES.join(", ")}. If category not define, you can user 'Other'.
-    - "description": a short string describing the transaction, first letter capitalized.
-    - "date": date of transaction in YYYY-MM-DD format.
-              Assume the current date if relative terms like 'today' or 'just now'. If not define use current date.
-  </instruction>
-  <context>
-    Current Date : ${new Date().toISOString()}
-  </context>
-  <outputFormat>
-    Respond with only the raw JSON object, no markdown blocks, no text before or after.
-  </outputFormat>`,
-        },
-        {
           inlineData: {
             mimeType,
             data: base64Data,
           },
+        },
+        {
+          text: `
+            <role>
+                You are an AI finance assitant, who can extract transaction details from receipt.
+            </role>
+            <instruction>
+                Extract the transaction details from the receipt and return it as a structure JSON object.
+                The JSON object must have exactly these fields:
+                - "amount": a number representing the cost (positive). Use 0 if not provided.
+                - "type": type of transaction, either 'income' or 'expense'.
+                - "category": choose the most appropriate category from this exact list:
+                            ${CATEGORIES.join(",")}.
+                - "description": a short string describing the transaction, first letter capitalized.
+                - "date": date of transaction in YYYY-MM-DD format.
+                        Assume the current date if relative terms like 'today' or 'just now'. If not define use current date.
+            </instruction>
+            <context>
+                Current Date : ${new Date().toISOString()}
+            </context>
+            <outputFormat>
+                Respond with only the raw JSON object, no markdown blocks, no text before or after.
+            </outputFormat>
+                `,
         },
       ],
     },
